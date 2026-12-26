@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="940" viewBox="0 0 1080 940" role="img" aria-labelledby="title desc">
+<title id="title">vLLM stress test architecture and measurement map</title>
+<desc id="desc">Logical request path from client through engine, scheduler, KV cache and execution to GPU kernels, with corresponding metrics.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#52667d"/></marker></defs>
+<rect x="0" y="0" width="1080" height="940" rx="0" fill="#f5f8fc" stroke="none"/>
+<rect x="0" y="0" width="1080" height="108" rx="0" fill="#152b43" stroke="none"/>
+<text x="28" y="40" font-family="Segoe UI,Arial,sans-serif" font-size="27" font-weight="700" fill="#ffffff">vLLM stress test</text>
+<text x="28" y="72" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#c3d8ee">Request path and measurement points  /  Long context · concurrency 32</text>
+<text x="30" y="138" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#52667d">LOGICAL REQUEST PATH</text>
+<text x="516" y="138" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#52667d">METRICS TO CORRELATE</text>
+<rect x="28" y="154" width="422" height="103" rx="12" fill="#e0edff" stroke="#3667a5"/>
+<rect x="44" y="171" width="38" height="29" rx="6" fill="#3667a5" stroke="none"/>
+<text x="51" y="191" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#ffffff">01</text>
+<text x="96" y="192" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#182c42">Client</text>
+<text x="96" y="222" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#344b62">Request and streamed response</text>
+<path d="M451 205 L499 205" stroke="#52667d" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="506" y="154" width="546" height="103" rx="12" fill="#ffffff" stroke="#d3dfeb"/>
+<text x="522" y="181" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#3667a5">Client latency</text>
+<text x="522" y="207" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#182c42">TTFT · ITL · end-to-end latency</text>
+<text x="522" y="233" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#182c42">Input/output tokens · requests and tokens/s</text>
+<path d="M239 257 L239 276" stroke="#52667d" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="28" y="279" width="422" height="103" rx="12" fill="#e0edff" stroke="#3667a5"/>
+<rect x="44" y="296" width="38" height="29" rx="6" fill="#3667a5" stroke="none"/>
+<text x="51" y="316" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#ffffff">02</text>
+<text x="96" y="317" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#182c42">vLLM API / engine</text>
+<text x="96" y="347" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#344b62">Admission and request lifecycle</text>
+<path d="M451 330 L499 330" stroke="#52667d" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="506" y="279" width="546" height="103" rx="12" fill="#ffffff" stroke="#d3dfeb"/>
+<text x="522" y="306" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#3667a5">Serving metrics</text>
+<text x="522" y="332" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#182c42">Arrival and first-token timestamps</text>
+<text x="522" y="358" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#182c42">Queue, inference, prefill and decode time</text>
+<path d="M239 382 L239 401" stroke="#52667d" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="28" y="404" width="422" height="103" rx="12" fill="#e0edff" stroke="#3667a5"/>
+<rect x="44" y="421" width="38" height="29" rx="6" fill="#3667a5" stroke="none"/>
+<text x="51" y="441" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#ffffff">03</text>
+<text x="96" y="442" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#182c42">Queue / scheduler</text>
+<text x="96" y="472" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#344b62">Waiting ↔ running requests</text>
+<path d="M451 455 L499 455" stroke="#52667d" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="506" y="404" width="546" height="103" rx="12" fill="#ffffff" stroke="#d3dfeb"/>
+<text x="522" y="431" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#3667a5">Scheduling signals</text>
+<text x="522" y="457" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#182c42">Queue time · waiting/running requests</text>
+<text x="522" y="483" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#182c42">Scheduled tokens · sequence limits · preemptions</text>
+<path d="M239 507 L239 526" stroke="#52667d" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="28" y="529" width="422" height="103" rx="12" fill="#d8f3ec" stroke="#187965"/>
+<rect x="44" y="546" width="38" height="29" rx="6" fill="#187965" stroke="none"/>
+<text x="51" y="566" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#ffffff">04</text>
+<text x="96" y="567" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#182c42">KV cache manager</text>
+<text x="96" y="597" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#344b62">Block allocation and reuse</text>
+<path d="M451 580 L499 580" stroke="#52667d" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="506" y="529" width="546" height="103" rx="12" fill="#ffffff" stroke="#d3dfeb"/>
+<text x="522" y="556" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#187965">Memory pressure</text>
+<text x="522" y="582" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#182c42">Usable / allocated KV blocks · utilization</text>
+<text x="522" y="608" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#182c42">~64k–65k capacity vs ~290k estimated demand*</text>
+<path d="M239 632 L239 651" stroke="#52667d" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="28" y="654" width="422" height="103" rx="12" fill="#d8f3ec" stroke="#187965"/>
+<rect x="44" y="671" width="38" height="29" rx="6" fill="#187965" stroke="none"/>
+<text x="51" y="691" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#ffffff">05</text>
+<text x="96" y="692" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#182c42">Prefill / decode</text>
+<text x="96" y="722" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#344b62">Model execution steps</text>
+<path d="M451 705 L499 705" stroke="#52667d" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="506" y="654" width="546" height="103" rx="12" fill="#ffffff" stroke="#d3dfeb"/>
+<text x="522" y="681" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#187965">Token processing</text>
+<text x="522" y="707" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#182c42">Prefill chunks · input tokens · prefill time</text>
+<text x="522" y="733" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#182c42">Output tokens · decode time · ITL</text>
+<path d="M239 757 L239 776" stroke="#52667d" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="28" y="779" width="422" height="103" rx="12" fill="#fff0d5" stroke="#9b6319"/>
+<rect x="44" y="796" width="38" height="29" rx="6" fill="#9b6319" stroke="none"/>
+<text x="51" y="816" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#ffffff">06</text>
+<text x="96" y="817" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#182c42">GPU / NCCL</text>
+<text x="96" y="847" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#344b62">Kernels and collectives</text>
+<path d="M451 830 L499 830" stroke="#52667d" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="506" y="779" width="546" height="103" rx="12" fill="#ffffff" stroke="#d3dfeb"/>
+<text x="522" y="806" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#9b6319">Device profiling</text>
+<text x="522" y="832" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#182c42">Unified attention · kernel duration · bandwidth</text>
+<text x="522" y="858" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="400" fill="#182c42">GPU memory · compute · NCCL time and overlap</text>
+<rect x="28" y="902" width="1024" height="26" rx="5" fill="#e5ebf3" stroke="none"/>
+<text x="38" y="920" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#344b62">* Compare simultaneous resident demand with usable capacity. KV allocation interacts with scheduling throughout execution.</text>
+</svg>
